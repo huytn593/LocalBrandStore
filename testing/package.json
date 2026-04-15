@@ -1,0 +1,21 @@
+{
+  "name": "localbrand-testing",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test:unit": "vitest --config unit/vitest.config.js run",
+    "test:unit:watch": "vitest --config unit/vitest.config.js",
+    "test:api": "newman run api/postman/LocalBrandOnlineStore.postman_collection.json --env-var baseUrl=http://localhost:8080",
+    "test:e2e": "playwright test --config e2e/playwright.config.js",
+    "test:e2e:ui": "playwright test --config e2e/playwright.config.js --ui",
+    "test:e2e:report": "playwright show-report reports/playwright"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.59.1",
+    "newman": "^6.2.1",
+    "vitest": "^3.2.4"
+  },
+  "dependencies": {
+    "local-brand-online-store": "file:.."
+  }
+}

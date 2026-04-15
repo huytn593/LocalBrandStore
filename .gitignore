@@ -1,16 +1,28 @@
 HELP.md
+
+# Build and tool output
 target/
 build/
 .gradle/
-.vscode/
-node_modules/
-frontend/node_modules/
+artifacts/
 frontend/dist/
-frontend/playwright-report/
-frontend/test-results/
+testing/reports/
+testing/results/
+testing/playwright-report/
+testing/test-results/
+coverage/
+
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Local runtime files
 uploads/
 *.log
 vite.config.js.timestamp-*.mjs
+
+# Editor and OS files
+.vscode/
 Thumbs.db
 .DS_Store
 

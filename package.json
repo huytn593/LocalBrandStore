@@ -1,12 +1,16 @@
 {
-  "dependencies": {
-    "@tailwindcss/vite": "^4.2.1",
-    "axios": "^1.13.6",
-    "chart.js": "^4.5.1",
-    "lucide-react": "^0.577.0",
-    "react-chartjs-2": "^5.3.1",
-    "react-hot-toast": "^2.6.0",
-    "react-router-dom": "^7.13.1",
-    "tailwindcss": "^4.2.1"
+  "name": "local-brand-online-store",
+  "private": true,
+  "scripts": {
+    "backend:dev": "backend\\mvnw.cmd -f backend\\pom.xml spring-boot:run",
+    "backend:test": "backend\\mvnw.cmd -f backend\\pom.xml test",
+    "frontend:dev": "npm --prefix frontend run dev",
+    "frontend:build": "npm --prefix frontend run build",
+    "testing:install": "npm --prefix testing install",
+    "zip:source": "powershell -ExecutionPolicy Bypass -File .\\scripts\\create-source-zip.ps1",
+    "test:unit": "npm --prefix testing run test:unit",
+    "test:api": "npm --prefix testing run test:api",
+    "test:e2e": "npm --prefix testing run test:e2e",
+    "test:e2e:report": "npm --prefix testing run test:e2e:report"
   }
 }

@@ -52,6 +52,7 @@ const Login = () => {
               <label className="block text-sm font-medium text-gray-700">Địa chỉ email</label>
               <div className="mt-1">
                 <input
+                  data-testid="email-input"
                   type="email"
                   required
                   value={email}
@@ -66,6 +67,7 @@ const Login = () => {
               <label className="block text-sm font-medium text-gray-700">Mật khẩu</label>
               <div className="mt-1">
                 <input
+                  data-testid="password-input"
                   type="password"
                   required
                   value={password}
@@ -78,6 +80,7 @@ const Login = () => {
 
             <div>
               <button
+                data-testid="login-button"
                 type="submit"
                 disabled={loading}
                 className={`w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-black hover:bg-gray-800 transition ${loading ? 'opacity-70 cursor-not-allowed' : ''}`}

@@ -1,42 +1,95 @@
 # Local Brand Online Store
 
-Đây là một ứng dụng thương mại điện tử full-stack được xây dựng với Spring Boot (Backend) và React (Frontend).
+Ung dung thuong mai dien tu full-stack voi Spring Boot cho backend va React/Vite cho frontend.
 
-## 🚀 Tính năng
+## Cau truc moi
 
-### 👥 Dành cho người dùng
-- **Xác thực**: Đăng nhập & đăng ký bảo mật.
-- **Duyệt sản phẩm**: Xem sản phẩm kèm hình ảnh và chi tiết.
-- **Giỏ hàng**: Thêm, cập nhật và xóa sản phẩm trong giỏ.
-- **Thanh toán**: Đặt hàng (mô phỏng).
-- **Lịch sử đơn hàng**: Xem các đơn hàng trước đó.
-- **Đánh giá**: Đánh giá và nhận xét sản phẩm.
+```text
+LocalBrandOnlineStore/
+|- backend/   # API Spring Boot, Maven wrapper, uploads, Dockerfile
+|- frontend/  # ung dung React/Vite
+|- testing/   # Playwright, Vitest, Newman va cac kich ban test
+|- package.json
+`- README.md
+```
 
-### 🛠️ Dành cho Admin
-- **Dashboard**: Tổng quan doanh thu và thống kê.
-- **Quản lý sản phẩm**: CRUD sản phẩm (Thêm, xem, sửa, xóa).
-- **Quản lý danh mục**: CRUD danh mục.
-- **Quản lý đơn hàng**: Xem và xử lý đơn hàng.
-- **Quản lý người dùng**: Xem và quản lý tài khoản hệ thống.
+## Hai cong cu kiem thu moi da duoc them
 
-## 🛠️ Công nghệ sử dụng
+1. `Vitest`: unit test nhanh cho cac utility/module frontend.
+2. `Newman`: chay API regression test tu Postman collection.
 
-### Backend (Java/Spring Boot)
-- **Ngôn ngữ**: Java 17  
-- **Framework**: Spring Boot 3.x  
-- **Cơ sở dữ liệu**: MySQL  
-- **Bảo mật**: Spring Security, JWT (JSON Web Tokens)  
-- **Truy cập dữ liệu**: Spring Data JPA, Hibernate  
-- **Validation**: Spring Validation  
-- **Tiện ích**: Lombok, MapStruct  
+`Playwright` duoc giu lai va chuyen vao `testing/e2e/` de tach rieng khu E2E.
 
-### Frontend (React)
-- **Framework**: React 18  
-- **Ngôn ngữ**: JavaScript (ES6+)  
-- **Giao diện**: CSS Modules, Responsive Design  
-- **Routing**: React Router DOM  
-- **Quản lý state**: React Context API  
-- **Gọi API**: Axios  
-- **Form**: React Hook Form, Yup  
+## Cach cai dat
 
+```powershell
+npm install --prefix frontend
+npm install --prefix testing
+```
 
+Neu ban moi clone/giai nen source va chua co cac thu muc bi `.gitignore` bo qua nhu `frontend/node_modules`, `testing/node_modules`, `testing/reports` hay `testing/results`, chi can chay 2 lenh `npm install` o tren. Cac thu muc con thieu se duoc tao lai tu dong khi cai dependencies va chay test.
+
+## Cach chay du an
+
+### Backend
+
+```powershell
+cd backend
+.\mvnw.cmd spring-boot:run
+```
+
+### Frontend
+
+```powershell
+npm run dev --prefix frontend
+```
+
+## Cach chay kiem thu
+
+### Unit test voi Vitest
+
+```powershell
+npm run test:unit --prefix testing
+```
+
+### API test voi Newman
+
+Backend can dang chay truoc tai `http://localhost:8080`.
+
+```powershell
+npm run test:api --prefix testing
+```
+
+### E2E test voi Playwright
+
+Playwright se tu khoi dong backend va frontend phuc vu test.
+
+```powershell
+npm run test:e2e --prefix testing
+```
+
+Mo report HTML sau khi chay:
+
+```powershell
+npm --prefix testing run test:e2e:report
+```
+
+Hoac tu root:
+
+```powershell
+npm run test:e2e:report
+```
+
+Report dang nam tai `testing/reports/playwright/index.html`.
+
+## Shortcut tu root
+
+```powershell
+npm run backend:dev
+npm run frontend:dev
+npm run test:unit
+npm run test:api
+npm run test:e2e
+npm run test:e2e:report
+npm run zip:source
+```
